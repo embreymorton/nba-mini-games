@@ -25,5 +25,13 @@ export const GAMES: GameMeta[] = [
     difficulty: 'Hard',
     route: '/games/stat-scramble',
   },
+  {
+    id: 'closest-to-pin',
+    name: 'Closest to the Pin',
+    icon: '🎯',
+    description: 'Guess the exact stat value. The closer you are, the more points you score.',
+    difficulty: 'Easy',
+    route: '/games/closest-to-pin',
+  },
   // 👇 Add more games here — just add a route in App.tsx too
 ];

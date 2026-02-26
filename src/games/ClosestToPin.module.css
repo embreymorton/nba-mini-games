@@ -1,0 +1,256 @@
+.game {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Top Bar ─────────────────────────────────────────────── */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.roundBadge {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.scoreBadge {
+  background: var(--bg-elevated);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* ── Player Card ─────────────────────────────────────────── */
+.playerCard {
+  background: color-mix(in srgb, var(--color) 20%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--color) 50%, transparent);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.cardTeam {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.9rem;
+  line-height: 1.15;
+}
+
+.statPill {
+  display: inline-block;
+  background: var(--bg);
+  border: 1px solid var(--border-hover);
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ── Input Phase ─────────────────────────────────────────── */
+.inputArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.prompt {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.inputRow {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.guessInput {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 1.4rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  padding: 0.65rem 1rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+  /* hide browser spin buttons */
+  -moz-appearance: textfield;
+}
+.guessInput::-webkit-outer-spin-button,
+.guessInput::-webkit-inner-spin-button { -webkit-appearance: none; }
+.guessInput:focus { border-color: var(--accent); }
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ── Reveal Phase ────────────────────────────────────────── */
+.reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+.compareRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.compareItem { text-align: center; }
+
+.compareLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.compareValue {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--text-dim);
+}
+
+.compareValue.actual { color: var(--accent); }
+
+.compareDivider {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  padding-top: 1.4rem;
+}
+
+.errorLine {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ── Closeness Bar ───────────────────────────────────────── */
+.barWrap { width: 100%; }
+
+.barTrack {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  height: 14px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Points ──────────────────────────────────────────────── */
+.pointsEarned {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  color: var(--gold);
+  line-height: 1;
+  animation: pop 0.3s ease both;
+}
+
+.pointsEarned span {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* ── Game Over ───────────────────────────────────────────── */
+.gameOver {
+  text-align: center;
+  padding: 2rem 1rem;
+  max-width: 460px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gameOverIcon { font-size: 4rem; }
+
+.gameOverTitle {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.finalScore {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.finalScore span {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.breakdown {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.breakdownRow:last-child { border-bottom: none; }
+
+.breakdownLeft { color: var(--text-muted); }
+
+.breakdownPts {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.btnRow {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
