@@ -1,0 +1,129 @@
+.game {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.badge {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+}
+
+.instruction {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.instruction strong { color: var(--accent); }
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: color-mix(in srgb, var(--color) 15%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--color) 40%, transparent);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  cursor: grab;
+  transition: border-color 0.2s, background 0.2s;
+  user-select: none;
+}
+
+.item:active { cursor: grabbing; }
+
+.item.correct {
+  border-color: var(--green);
+  background: rgba(74,222,128,0.07);
+}
+
+.item.wrong {
+  border-color: var(--red);
+  background: rgba(248,113,113,0.07);
+}
+
+.rank {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--accent);
+  min-width: 1.5rem;
+}
+
+.playerInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.name { font-weight: 500; font-size: 0.95rem; }
+.team { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.revealedStat {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.dragHandle { color: var(--text-dim); font-size: 1.2rem; }
+
+/* Result */
+.result {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  animation: pop 0.25s ease;
+}
+
+.result.correct { border-color: rgba(74,222,128,0.3); }
+.result.wrong { border-color: rgba(248,113,113,0.3); }
+
+.resultIcon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+.result h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.correctAnswer {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.resultBtns {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+}

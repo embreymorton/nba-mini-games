@@ -1,0 +1,174 @@
+.game {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statBadge {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.streakBadge {
+  background: var(--bg-elevated);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.cards {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.card {
+  flex: 1;
+  min-width: 130px;
+  background: color-mix(in srgb, var(--color) 20%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--color) 50%, transparent);
+  border-radius: var(--radius);
+  padding: 1.4rem 1rem;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card.correct {
+  border-color: var(--green);
+  box-shadow: 0 0 20px rgba(74,222,128,0.2);
+}
+
+.card.wrong {
+  border-color: var(--red);
+  box-shadow: 0 0 20px rgba(248,113,113,0.2);
+}
+
+.cardTeam {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+
+.cardStat {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+  transition: color 0.2s;
+}
+
+.cardStat.hidden { color: var(--text-dim); }
+
+.cardStatLabel {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+.vs {
+  display: flex;
+  align-items: center;
+  padding: 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-dim);
+}
+
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btnHigher, .btnLower {
+  flex: 1;
+  padding: 0.9rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btnHigher {
+  background: rgba(74,222,128,0.12);
+  color: var(--green);
+  border: 1px solid rgba(74,222,128,0.3);
+}
+.btnHigher:hover { background: rgba(74,222,128,0.25); transform: translateY(-1px); }
+
+.btnLower {
+  background: rgba(248,113,113,0.12);
+  color: var(--red);
+  border: 1px solid rgba(248,113,113,0.3);
+}
+.btnLower:hover { background: rgba(248,113,113,0.25); transform: translateY(-1px); }
+
+.resultFlash {
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1.1rem;
+  animation: pop 0.25s ease;
+}
+
+.resultFlash.correct { background: rgba(74,222,128,0.1); color: var(--green); }
+.resultFlash.wrong { background: rgba(248,113,113,0.1); color: var(--red); }
+
+/* Game Over */
+.gameOver {
+  text-align: center;
+  padding: 2rem 1rem;
+  max-width: 400px;
+  width: 100%;
+}
+
+.gameOverIcon { font-size: 4rem; margin-bottom: 1rem; }
+
+.gameOverTitle {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.finalScore {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  margin: 0.5rem 0 0.5rem;
+}
+
+.finalScore span {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.statUsed { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 2rem; }
+
+.btnRow { display: flex; gap: 0.75rem; justify-content: center; }
